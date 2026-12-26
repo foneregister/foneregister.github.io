@@ -1,4 +1,4 @@
-var C="fr-app-76e6daac48c1",F=["./","manifest.webmanifest","icon-192.png","icon-512.png","lib/firebase-app-compat.js?v=803ea567","lib/firebase-auth-compat.js?v=803ea567","lib/firebase-firestore-compat.js?v=803ea567","lib/jspdf.umd.min.js?v=803ea567"];
+var C="fr-app-3a690b910c95",F=["./","manifest.webmanifest","icon-192.png","icon-512.png","lib/firebase-app-compat.js?v=803ea567","lib/firebase-auth-compat.js?v=803ea567","lib/firebase-firestore-compat.js?v=803ea567","lib/jspdf.umd.min.js?v=803ea567"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(F.map(function(u){return new Request(u,{cache:"reload"})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf("fr-app-")===0&&n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener("fetch",function(e){var u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
