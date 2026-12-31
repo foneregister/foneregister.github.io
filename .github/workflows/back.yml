@@ -1,0 +1,23 @@
+# EMERGENCY: puts the version before online again. Only the app and the website change, never a record.
+# Use it when many shops have the same problem right after an update. Press it in both places: foneregister.in and foneregister.github.io.
+name: One version back
+on:
+  workflow_dispatch:
+    inputs:
+      do:
+        description: What do you want to do?
+        type: choice
+        options: [Only look, One version back, One MORE version back (I am sure)]
+permissions: { contents: write, pages: write }
+concurrency: back
+jobs:
+  back:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env: { TZ: Asia/Kolkata, GH_TOKEN: '${{ github.token }}', WHAT: '${{ inputs.do }}', BRANCH: '${{ github.event.repository.default_branch }}', PAGES: '1' }
+    steps:
+      - name: Do it
+        run: |
+          git clone -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" w && cd w && git checkout -q "$BRANCH"
+          case "$WHAT" in "One version back") export DO=back;; "One MORE"*) export DO=more;; *) export DO=look;; esac
+          cp .github/back.sh ../back.sh && bash ../back.sh
